@@ -80,14 +80,15 @@ def _render_evolving_hero():
     <section class="evolving-hero"><div class="evolving-hero-bg" aria-hidden="true"></div><div class="evolving-hero-brand">{mark_html}<div class="evolving-hero-wordmark">CRISP</div><div class="evolving-hero-copy"><h1>Contaminated Site<br>Risk Screening Platform</h1><p>A Source – Pathway – Receptor based Risk Assessment Tool</p></div></div><p class="evolving-hero-tagline">Assess&nbsp; • &nbsp;Prioritize&nbsp; • &nbsp;Mitigate</p></section>
     """)
 
-def render():
+def render(*, show_hero=True):
 
     if "software_launched" not in st.session_state:
         st.session_state.software_launched = False
     if "terms_accepted" not in st.session_state:
         st.session_state.terms_accepted = False
 
-    _render_evolving_hero()
+    if show_hero:
+        _render_evolving_hero()
 
     # STEP 1: INITIATIVE OVERVIEW
     if not st.session_state.software_launched:
